@@ -25,7 +25,7 @@ function renderAbout(): RenderedView {
       `<section class="intro"><p class="eyebrow">@${profile.handle}</p><h1>${profile.positioning}</h1></section>`,
       `<section><h2>working set</h2><ul class="plain-list">${focus}</ul></section>`,
       '<section><h2>operating principle</h2><p>Show the mechanism, the constraints, and the evidence. Let the repository make the claim.</p></section>',
-      `<section><h2>current output</h2><p>${externalLink('Browse the projects buffer', '#projects')} or inspect the chronological changes log.</p></section>`,
+      '<section><h2>current output</h2><p><button class="inline-link" type="button" data-view="projects">Browse the projects buffer</button> or inspect the chronological changes log.</p></section>',
     ],
   };
 }

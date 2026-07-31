@@ -10,6 +10,8 @@ test('about view states the engineering focus directly', () => {
   assert.match(html, /deterministic tools/i);
   assert.match(html, /repository analysis/i);
   assert.doesNotMatch(html, /passionate|expert|mastery/i);
+  assert.match(html, /data-view="projects"/);
+  assert.doesNotMatch(html, /href="#projects"/);
 });
 
 test('projects view includes evidence and safe repository links', () => {
