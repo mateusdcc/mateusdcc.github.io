@@ -41,3 +41,22 @@ test('contact view uses direct email instead of a form', () => {
 test('HTML escaping protects rendered text', () => {
   assert.equal(escapeHtml('<script>"x" & y</script>'), '&lt;script&gt;&quot;x&quot; &amp; y&lt;/script&gt;');
 });
+
+import { readFile } from 'node:fs/promises';
+import { createState } from '../dist-test/domain/navigation.js';
+import { renderApp } from '../dist-test/ui/render.js';
+
+test('document links the complete visual system', async () => {
+  const html = await readFile('index.html', 'utf8');
+  for (const name of ['base', 'layout', 'components', 'responsive']) {
+    assert.match(html, new RegExp(`assets/styles/${name}\\.css`));
+  }
+});
+
+test('workspace exposes tabs, buffer, and command landmarks', () => {
+  const root = { innerHTML: '' };
+  renderApp(root, createState('about', 4));
+  assert.match(root.innerHTML, /class="tab-line"/);
+  assert.match(root.innerHTML, /id="buffer"/);
+  assert.match(root.innerHTML, /class="command-line"/);
+});

@@ -1,0 +1,123 @@
+.eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--orange);
+  font-size: 0.82rem;
+}
+
+.intro {
+  padding-block: clamp(1rem, 3vw, 2rem);
+}
+
+.plain-list,
+.project-card ul {
+  padding-left: 1.2rem;
+}
+
+.plain-list li::marker,
+.project-card li::marker {
+  color: var(--green);
+}
+
+.project-card,
+.change-entry {
+  position: relative;
+}
+
+.project-card > header,
+.project-card > footer,
+.change-entry > header,
+.contact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-card > header span {
+  color: var(--orange);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: none;
+}
+
+.project-card .problem {
+  color: var(--muted);
+}
+
+.project-card .problem strong {
+  color: var(--yellow);
+  font-weight: 500;
+}
+
+.project-card > footer {
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.change-entry header code {
+  color: var(--green);
+}
+
+.change-entry p {
+  max-width: 76ch;
+}
+
+.change-entry > a {
+  font-size: 0.8rem;
+}
+
+.contact-row {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.contact-row a {
+  color: var(--text);
+  font-size: clamp(1rem, 3vw, 1.45rem);
+}
+
+.contact-row button {
+  border: 1px solid var(--border-strong);
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.contact-row button:hover {
+  border-color: var(--green);
+  background: var(--selection);
+}
+
+.key-map {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) 1fr;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 0;
+}
+
+.key-map dt {
+  color: var(--yellow);
+}
+
+.key-map dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+noscript {
+  display: block;
+  max-width: 70ch;
+  padding: 1rem;
+  border: 1px solid var(--danger);
+  color: var(--text);
+}

@@ -1,0 +1,134 @@
+body {
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+}
+
+#app {
+  width: min(1180px, 100%);
+  min-height: min(820px, calc(100vh - 2rem));
+}
+
+.editor-shell {
+  display: grid;
+  min-height: inherit;
+  grid-template-rows: auto auto 1fr auto auto;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.editor-title,
+.status-line,
+.command-line {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+}
+
+.editor-title {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.tab-line {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-raised);
+}
+
+.tab-line button {
+  flex: 0 0 auto;
+  border: 0;
+  border-right: 1px solid var(--border);
+  padding: 0.62rem 1rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab-line button:hover {
+  background: var(--selection);
+  color: var(--text);
+}
+
+.tab-line button[aria-current='page'] {
+  background: var(--surface);
+  color: var(--green);
+}
+
+.buffer {
+  min-height: 0;
+  overflow: auto;
+  scroll-behavior: smooth;
+}
+
+.buffer-line {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  border-bottom: 1px solid transparent;
+}
+
+.buffer-line.is-selected {
+  border-bottom-color: var(--border);
+  background: var(--selection);
+}
+
+.line-number {
+  padding: 1.5rem 0.8rem 1.5rem 0;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+
+.line-content {
+  min-width: 0;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.status-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 1rem;
+  border-top: 1px solid var(--border-strong);
+  background: var(--green);
+  color: var(--background);
+  font-size: 0.78rem;
+}
+
+.status-line strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.command-line {
+  gap: 0.4rem;
+  background: var(--background);
+}
+
+.command-line label {
+  color: var(--yellow);
+}
+
+.command-line input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  outline: 0;
+}
+
+.command-line button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
