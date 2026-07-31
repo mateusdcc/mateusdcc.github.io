@@ -9,5 +9,8 @@
     "check": "node scripts/check-quality.mjs",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }
