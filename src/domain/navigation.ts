@@ -5,6 +5,9 @@ export interface AppState {
   readonly selectedRow: number;
   readonly rowCount: number;
   readonly status: string;
+  readonly projectsOpen: boolean;
+  readonly changelodOpen: boolean;
+  readonly treeVisible: boolean;
 }
 
 export type NavigationAction =
@@ -12,10 +15,26 @@ export type NavigationAction =
   | { readonly type: 'move'; readonly delta: number }
   | { readonly type: 'first' }
   | { readonly type: 'last' }
-  | { readonly type: 'status'; readonly message: string };
+  | { readonly type: 'status'; readonly message: string }
+  | { readonly type: 'toggleFolder'; readonly folder: 'projects' | 'changelod' }
+  | { readonly type: 'toggleTree' };
 
-export function createState(view: ViewId = 'about', rowCount = 1): AppState {
-  return { view, selectedRow: 0, rowCount: Math.max(1, rowCount), status: '' };
+export function createState(
+  view: ViewId = 'about',
+  rowCount = 1,
+  projectsOpen = true,
+  changelodOpen = true,
+  treeVisible = true,
+): AppState {
+  return {
+    view,
+    selectedRow: 0,
+    rowCount: Math.max(1, rowCount),
+    status: '',
+    projectsOpen,
+    changelodOpen,
+    treeVisible,
+  };
 }
 
 function moveRow(state: AppState, delta: number): AppState {
@@ -24,16 +43,23 @@ function moveRow(state: AppState, delta: number): AppState {
   return { ...state, selectedRow, status: '' };
 }
 
-function switchView(action: Extract<NavigationAction, { type: 'switch' }>): AppState {
-  return createState(action.view, action.rowCount);
+function switchView(state: AppState, action: Extract<NavigationAction, { type: 'switch' }>): AppState {
+  return createState(action.view, action.rowCount, state.projectsOpen, state.changelodOpen, state.treeVisible);
+}
+
+function toggleFolder(state: AppState, folder: 'projects' | 'changelod'): AppState {
+  if (folder === 'projects') return { ...state, projectsOpen: !state.projectsOpen };
+  return { ...state, changelodOpen: !state.changelodOpen };
 }
 
 export function reduceNavigation(state: AppState, action: NavigationAction): AppState {
   switch (action.type) {
-    case 'switch': return switchView(action);
+    case 'switch': return switchView(state, action);
     case 'move': return moveRow(state, action.delta);
     case 'first': return { ...state, selectedRow: 0, status: '' };
     case 'last': return { ...state, selectedRow: state.rowCount - 1, status: '' };
     case 'status': return { ...state, status: action.message };
+    case 'toggleFolder': return toggleFolder(state, action.folder);
+    case 'toggleTree': return { ...state, treeVisible: !state.treeVisible };
   }
 }

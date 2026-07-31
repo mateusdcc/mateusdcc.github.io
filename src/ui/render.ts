@@ -1,17 +1,25 @@
 import type { AppState } from '../domain/navigation.js';
 import type { ViewId } from '../domain/types.js';
 import { escapeHtml } from './escape.js';
+import { renderNvimTree } from './tree.js';
 import { renderView } from './views.js';
 
 const tabs: readonly [ViewId, string][] = [
   ['about', 'about.md'],
   ['projects', 'projects/'],
-  ['changes', 'changes.log'],
+  ['changes', 'changelod/'],
   ['contact', 'contact.txt'],
 ];
 
+function isTabActive(tabView: ViewId, activeView: ViewId): boolean {
+  if (tabView === activeView) return true;
+  if (tabView === 'projects' && activeView.startsWith('project:')) return true;
+  if (tabView === 'changes' && activeView.startsWith('change:')) return true;
+  return false;
+}
+
 function renderTab([view, label]: readonly [ViewId, string], active: ViewId): string {
-  const selected = view === active ? ' aria-current="page"' : '';
+  const selected = isTabActive(view, active) ? ' aria-current="page"' : '';
   return `<button type="button" data-view="${view}"${selected}>${label}</button>`;
 }
 
@@ -40,5 +48,9 @@ function renderCommand(): string {
 
 export function renderApp(root: HTMLElement, state: AppState): void {
   const tabHtml = tabs.map((tab) => renderTab(tab, state.view)).join('');
-  root.innerHTML = `<section class="editor-shell"><header class="editor-title"><span>mateus://portfolio</span><span>utf-8</span></header><nav class="tab-line" aria-label="Portfolio buffers">${tabHtml}</nav>${renderBuffer(state)}${renderStatus(state)}${renderCommand()}</section>`;
+  const treeHtml = renderNvimTree(state);
+  const toggleLabel = state.treeVisible ? '◀ tree' : '▶ tree';
+  const treeToggleBtn = `<button type="button" class="tree-toggle-btn" data-toggle-tree aria-label="Toggle NvimTree">${toggleLabel}</button>`;
+
+  root.innerHTML = `<section class="editor-shell"><header class="editor-title"><span>mateus://portfolio</span><div class="editor-header-controls">${treeToggleBtn}<span>utf-8</span></div></header><nav class="tab-line" aria-label="Portfolio buffers">${tabHtml}</nav><div class="editor-workspace">${treeHtml}${renderBuffer(state)}</div>${renderStatus(state)}${renderCommand()}</section>`;
 }

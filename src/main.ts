@@ -31,6 +31,7 @@ function switchView(view: ViewId): void {
 
 function applyCommand(action: CommandAction): void {
   if (action.type === 'switch') return switchView(action.view);
+  if (action.type === 'toggleTree') return apply({ type: 'toggleTree' });
   apply(action);
 }
 
@@ -51,11 +52,26 @@ function clickTarget(event: MouseEvent): HTMLElement | null {
   return event.target instanceof HTMLElement ? event.target : null;
 }
 
+function handleFolderClick(target: HTMLElement | null): boolean {
+  if (!target) return false;
+  const btn = target.closest<HTMLElement>('[data-toggle-folder]');
+  if (!btn || !btn.dataset.toggleFolder) return false;
+  apply({ type: 'toggleFolder', folder: btn.dataset.toggleFolder as 'projects' | 'changelod' });
+  return true;
+}
+
+function handleTreeToggleClick(target: HTMLElement | null): boolean {
+  if (!target || !target.closest('[data-toggle-tree]')) return false;
+  apply({ type: 'toggleTree' });
+  return true;
+}
+
 function handleClick(event: MouseEvent): void {
   const target = clickTarget(event);
-  const tab = target?.closest<HTMLElement>('[data-view]');
-  const copy = target?.closest<HTMLElement>('[data-copy-email]');
-  if (tab?.dataset.view) switchView(tab.dataset.view as ViewId);
+  if (handleFolderClick(target) || handleTreeToggleClick(target)) return;
+  const tab = target ? target.closest<HTMLElement>('[data-view]') : null;
+  const copy = target ? target.closest<HTMLElement>('[data-copy-email]') : null;
+  if (tab && tab.dataset.view) switchView(tab.dataset.view as ViewId);
   if (copy) void copyEmail(copy);
 }
 
@@ -72,6 +88,7 @@ function handleIntent(key: string): boolean {
   if (intent.type === 'none') return false;
   if (intent.type === 'command') focusCommand(key);
   if (intent.type === 'switch') switchView(intent.view);
+  if (intent.type === 'toggleTree') apply({ type: 'toggleTree' });
   if (intent.type === 'navigate') apply(intent.action);
   if (intent.type === 'escape') (document.activeElement as HTMLElement | null)?.blur();
   return true;

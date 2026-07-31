@@ -15,6 +15,8 @@ export const projects: readonly Project[] = [
     repository: 'https://github.com/mateusdcc/code-sentinel',
     links: [{ label: 'source', url: 'https://github.com/mateusdcc/code-sentinel' }],
     status: 'active',
+    createdAt: '2026-07-29',
+    stars: 1,
   },
   {
     slug: 'blockflora-lab',
@@ -33,6 +35,8 @@ export const projects: readonly Project[] = [
       { label: 'live lab', url: 'https://mateusdcc.github.io/blockflora-lab/' },
     ],
     status: 'active',
+    createdAt: '2026-07-30',
+    stars: 0,
   },
   {
     slug: 'cuboidify',
@@ -48,6 +52,8 @@ export const projects: readonly Project[] = [
     repository: 'https://github.com/mateusdcc/cuboidify',
     links: [{ label: 'source', url: 'https://github.com/mateusdcc/cuboidify' }],
     status: 'active',
+    createdAt: '2026-07-29',
+    stars: 0,
   },
   {
     slug: 'ui-resources-mcp',
@@ -63,5 +69,7 @@ export const projects: readonly Project[] = [
     repository: 'https://github.com/mateusdcc/ui-resources-mcp',
     links: [{ label: 'source', url: 'https://github.com/mateusdcc/ui-resources-mcp' }],
     status: 'maintained',
+    createdAt: '2026-07-27',
+    stars: 0,
   },
 ];

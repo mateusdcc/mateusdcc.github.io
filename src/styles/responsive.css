@@ -17,6 +17,17 @@
     border: 0;
   }
 
+  .editor-workspace {
+    flex-direction: column;
+  }
+
+  .nvim-tree-panel {
+    width: 100%;
+    max-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
   .line-content {
     padding: 1.15rem 0.9rem;
   }

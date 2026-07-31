@@ -1,4 +1,11 @@
-export type ViewId = 'about' | 'projects' | 'changes' | 'contact' | 'help';
+export type ViewId =
+  | 'about'
+  | 'projects'
+  | 'changes'
+  | 'contact'
+  | 'help'
+  | `project:${string}`
+  | `change:${string}`;
 
 export interface Profile {
   readonly name: string;
@@ -24,6 +31,8 @@ export interface Project {
   readonly repository: string;
   readonly links: readonly ProjectLink[];
   readonly status: 'active' | 'maintained' | 'archive';
+  readonly createdAt: string;
+  readonly stars: number;
 }
 
 export interface ChangeEntry {

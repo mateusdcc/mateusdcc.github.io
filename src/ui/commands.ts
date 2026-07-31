@@ -2,6 +2,7 @@ import type { ViewId } from '../domain/types.js';
 
 export type CommandAction =
   | { readonly type: 'switch'; readonly view: ViewId }
+  | { readonly type: 'toggleTree' }
   | { readonly type: 'status'; readonly message: string };
 
 const viewCommands: Readonly<Record<string, ViewId>> = {
@@ -33,5 +34,8 @@ export function parseCommand(input: string): CommandAction {
   const view = viewCommands[command];
   if (view) return { type: 'switch', view };
   if (command === 'q' || command === 'quit') return quitAction();
+  if (command === 'tree' || command === 'nvimtree' || command === 'e' || command === 'explorer') {
+    return { type: 'toggleTree' };
+  }
   return { type: 'status', message: `Not an editor command: ${command}` };
 }
