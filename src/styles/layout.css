@@ -10,12 +10,14 @@ body {
 }
 
 .editor-shell {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-height: inherit;
-  grid-template-rows: auto auto 1fr auto auto;
+  max-height: calc(100vh - 2rem);
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background: var(--surface);
+  position: relative;
 }
 
 .editor-title,
@@ -25,6 +27,7 @@ body {
   align-items: center;
   min-height: 2rem;
   padding-inline: 0.75rem;
+  flex-shrink: 0;
 }
 
 .editor-title {
@@ -58,6 +61,7 @@ body {
 
 .tab-line {
   display: flex;
+  flex-shrink: 0;
   overflow-x: auto;
   border-bottom: 1px solid var(--border);
   background: var(--surface-raised);
@@ -130,6 +134,9 @@ body {
   background: var(--green);
   color: var(--background);
   font-size: 0.78rem;
+  position: sticky;
+  bottom: 2rem;
+  z-index: 99;
 }
 
 .status-line strong {
@@ -140,7 +147,11 @@ body {
 
 .command-line {
   gap: 0.4rem;
+  border-top: 1px solid var(--border);
   background: var(--background);
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
 }
 
 .command-line label {
