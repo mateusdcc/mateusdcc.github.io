@@ -1,0 +1,91 @@
+# Daily Portfolio Update Procedure
+
+## Purpose
+
+Keep the portfolio synchronized with demonstrable engineering output while resisting profile inflation. The portfolio is not an activity feed. It records material changes that improve what a reviewer can inspect or understand.
+
+## 1. Establish the update window
+
+Read the first entry in `src/data/changelog.ts`. Use its date and linked commit as the lower bound. Inspect commits made after that boundary across repositories owned by `mateusdcc`.
+
+Ignore forks unless Mateus's original contribution is independently documented. Ignore repositories whose ownership, authorship, or project status cannot be verified.
+
+## 2. Decide whether a change is material
+
+A change qualifies when it does at least one of these:
+
+- Introduces a meaningful capability or supported domain.
+- Publishes reproducible evaluation, benchmarks, or research mapping.
+- Changes a core algorithm, architecture boundary, safety model, or output contract.
+- Produces a usable release, live application, or documented integration path.
+- Fixes a failure that materially changes reliability or correctness.
+
+Routine formatting, dependency bumps, generated asset refreshes, typo fixes, and internal refactors do not qualify alone. Related small commits may qualify together when they complete one inspectable result.
+
+## 3. Gather evidence
+
+For every candidate change, inspect:
+
+1. The commit diff or pull request.
+2. The repository README.
+3. Tests that specify the behavior.
+4. Benchmarks or generated results when a number is mentioned.
+5. Architecture or research documentation when the summary names a method.
+6. The live application only when the repository provides an official URL.
+
+Never invent missing context. When evidence is incomplete, do not update the portfolio.
+
+## 4. Update project facts conservatively
+
+Edit `src/data/projects.ts` only when the stable project description, problem, evidence, status, technology attachment, or official link changed.
+
+Each project must retain:
+
+- One concrete problem statement.
+- One factual summary.
+- At least two inspectable evidence points.
+- Technologies attached to that project, not a global skill inventory.
+- A Mateus-owned repository URL.
+
+Do not add adjectives that cannot be tested. Prefer mechanisms and constraints over praise.
+
+## 5. Update the changelog
+
+Edit `src/data/changelog.ts` with at most one changelog entry per project per day.
+
+Every entry requires:
+
+- An ISO date in `YYYY-MM-DD` format.
+- An existing project slug.
+- One category: `release`, `feature`, `research`, or `maintenance`.
+- One sentence describing the material result.
+- A direct commit or pull request URL.
+
+Place new entries first. Combine same-day commits that implement one result. Do not translate ordinary commit volume into claimed impact.
+
+## 6. Review the language
+
+Reject copy containing any of these patterns:
+
+- Self-rated expertise or percentages.
+- “Passionate,” “cutting-edge,” “world-class,” “revolutionary,” or similar filler.
+- Claims about scale without a source.
+- Framework advertising disconnected from the engineering problem.
+- First-person praise that the repository cannot substantiate.
+- Comparisons to other developers.
+
+Read every edited sentence as an interviewer would: “Where is the proof?” The linked repository should answer.
+
+## 7. Verify and commit
+
+Run:
+
+```bash
+npm test
+npm run check
+npm run build
+```
+
+Review `git diff --check` and `git diff`. Confirm that generated output, secrets, unrelated files, and private information are absent.
+
+Commit one logical update. Do not rewrite unrelated history. Do not push when verification fails.
