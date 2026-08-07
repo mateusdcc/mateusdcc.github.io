@@ -17,6 +17,7 @@ function compileTypeScript() {
 async function copyStaticFiles() {
   await cp('index.html', `${output}/index.html`);
   await cp('src/styles', `${output}/assets/styles`, { recursive: true });
+  await cp('content', `${output}/content`, { recursive: true });
 }
 
 async function build() {

@@ -37,9 +37,9 @@ Never invent missing context. When evidence is incomplete, do not update the por
 
 ## 4. Update project facts conservatively
 
-Edit `src/data/projects.ts` only when the stable project description, problem, evidence, status, technology attachment, or official link changed.
+Edit `content/projects/<slug>.md` (and corresponding exports in `src/data/projects.ts`) whenever project facts, evidence, or links change. Every public repository owned by `mateusdcc` must be included as a dedicated markdown file under `content/projects/<slug>.md`.
 
-Each project must retain:
+Each project markdown file must retain:
 
 - One concrete problem statement.
 - One factual summary.
@@ -47,7 +47,7 @@ Each project must retain:
 - Technologies attached to that project, not a global skill inventory.
 - A Mateus-owned repository URL.
 
-Do not add adjectives that cannot be tested. Prefer mechanisms and constraints over praise.
+All content must be imported/parsed from markdown files under `content/`. Never hardcode content in HTML or static TypeScript files.
 
 ## 5. Update the changelog
 

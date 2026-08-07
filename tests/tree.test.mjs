@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { changes } from '../dist-test/data/changelog.js';
+import { projects } from '../dist-test/data/projects.js';
 import { formatAge, formatRelativeTime } from '../dist-test/domain/age.js';
 import { buildFileTree } from '../dist-test/domain/tree.js';
 import { renderNvimTree } from '../dist-test/ui/tree.js';
@@ -13,11 +15,11 @@ test('buildFileTree constructs projects and changelod folders', () => {
 
   assert.ok(projectsFolder);
   assert.equal(projectsFolder.label, 'projects/');
-  assert.equal(projectsFolder.children?.length, 4);
+  assert.equal(projectsFolder.children?.length, projects.length);
 
   assert.ok(changelodFolder);
   assert.equal(changelodFolder.label, 'changelod/');
-  assert.equal(changelodFolder.children?.length, 4);
+  assert.equal(changelodFolder.children?.length, changes.length);
 });
 
 test('renderNvimTree renders sidebar structure', () => {

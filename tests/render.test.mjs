@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { changes } from '../dist-test/data/changelog.js';
+import { projects } from '../dist-test/data/projects.js';
 import { escapeHtml } from '../dist-test/ui/escape.js';
 import { renderView } from '../dist-test/ui/views.js';
 
@@ -17,7 +19,7 @@ test('about view states the engineering focus directly', () => {
 test('projects view includes evidence and safe repository links', () => {
   const view = renderView('projects');
   const html = view.lines.join(' ');
-  assert.equal(view.lines.length, 4);
+  assert.equal(view.lines.length, projects.length);
   assert.match(html, /DAWL/);
   assert.match(html, /CVT-MAP-Elites/);
   assert.match(html, /rel="noreferrer"/);
@@ -29,7 +31,7 @@ test('changes view renders dates and commit links', () => {
   const html = view.lines.join(' ');
   assert.match(html, /2026-08-06/);
   assert.match(html, /commit\/f40fdb2/);
-  assert.equal(view.lines.length, 4);
+  assert.equal(view.lines.length, changes.length);
 });
 
 test('contact view uses direct email instead of a form', () => {
