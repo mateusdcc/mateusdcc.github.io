@@ -2,18 +2,18 @@ import type { ChangeEntry } from '../domain/types.js';
 
 export const changes: readonly ChangeEntry[] = [
   {
-    date: '2026-07-30',
-    project: 'code-sentinel',
+    date: '2026-08-06',
+    project: 'dawl',
     kind: 'feature',
-    summary: 'Added 13 additional language profiles and a documentation site for language defaults and extension workflows.',
-    url: 'https://github.com/mateusdcc/code-sentinel/commit/fd37cda73bc291322b743b1a0fdcec92fd62ee3a',
+    summary: 'Published DAWL 0.2 specification, Agent IR compiler, lifecycle guard policy evaluator, and live terminal diagrams.',
+    url: 'https://github.com/mateusdcc/dawl/commit/f40fdb296131fc37418fd8f3d5c4fb31561cbd59',
   },
   {
-    date: '2026-07-30',
+    date: '2026-08-04',
     project: 'blockflora-lab',
     kind: 'feature',
-    summary: 'Added a seven-world browser and deterministic catalogue containing 280 named plant species.',
-    url: 'https://github.com/mateusdcc/blockflora-lab/commit/5888c985ac097506666bd7fce11eb6b570c1ab2f',
+    summary: 'Added structural plant program evolution and hybrid geometry growth engine outputs.',
+    url: 'https://github.com/mateusdcc/blockflora-lab/commit/d5759fd5bc42a659af966e2da55688026dbc39a0',
   },
   {
     date: '2026-07-29',
