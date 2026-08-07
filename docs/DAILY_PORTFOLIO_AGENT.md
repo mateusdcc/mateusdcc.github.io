@@ -1,14 +1,16 @@
-# Daily Portfolio Update Procedure
+# Daily Portfolio Update Procedure ("update the blog")
 
 ## Purpose
 
 Keep the portfolio synchronized with demonstrable engineering output while resisting profile inflation. The portfolio is not an activity feed. It records material changes that improve what a reviewer can inspect or understand.
 
+Trigger: When asked to **"update the blog"** or **"update portfolio"**, perform the procedure below.
+
 ## 1. Establish the update window
 
-Read the first entry in `src/data/changelog.ts`. Use its date and linked commit as the lower bound. Inspect commits made after that boundary across repositories owned by `mateusdcc`.
+Read the first entry in `content/changelog.md` (or `src/data/changelog.ts`). Use its date and linked commit as the lower bound. Inspect commits made after that boundary across repositories owned by `mateusdcc` using `gh repo list mateusdcc --visibility=public`.
 
-Ignore forks unless Mateus's original contribution is independently documented. Ignore repositories whose ownership, authorship, or project status cannot be verified.
+Ignore forks unless Mateus's original contribution is independently documented. Ignore repositories whose ownership, authorship, or project status cannot be verified. Do not unhide projects residing in `content/projects/.hidden/`.
 
 ## 2. Decide whether a change is material
 
@@ -37,7 +39,7 @@ Never invent missing context. When evidence is incomplete, do not update the por
 
 ## 4. Update project facts conservatively
 
-Edit `content/projects/<slug>.md` (and corresponding exports in `src/data/projects.ts`) whenever project facts, evidence, or links change. Every public repository owned by `mateusdcc` must be included as a dedicated markdown file under `content/projects/<slug>.md`.
+Edit `content/projects/<slug>.md` (and corresponding registry exports in `src/data/projects.ts` / `src/data/registry-*.ts`) whenever project facts, evidence, or links change. Every active public repository owned by `mateusdcc` must be included as a dedicated markdown file under `content/projects/<slug>.md` (unless in `content/projects/.hidden/`).
 
 Each project markdown file must retain:
 
@@ -51,7 +53,7 @@ All content must be imported/parsed from markdown files under `content/`. Never 
 
 ## 5. Update the changelog
 
-Edit `src/data/changelog.ts` with at most one changelog entry per project per day.
+Edit `content/changelog.md` with at most one changelog entry per project per day.
 
 Every entry requires:
 
@@ -61,7 +63,7 @@ Every entry requires:
 - One sentence describing the material result.
 - A direct commit or pull request URL.
 
-Place new entries first. Combine same-day commits that implement one result. Do not translate ordinary commit volume into claimed impact.
+Place new entries first. Combine same-day commits that implement one result. Do not translate ordinary commit volume into claimed impact. Synchronize `src/data/registry-base.ts`.
 
 ## 6. Review the language
 
@@ -76,7 +78,7 @@ Reject copy containing any of these patterns:
 
 Read every edited sentence as an interviewer would: “Where is the proof?” The linked repository should answer.
 
-## 7. Verify and commit
+## 7. Verify, commit, and push
 
 Run:
 
@@ -88,4 +90,9 @@ npm run build
 
 Review `git diff --check` and `git diff`. Confirm that generated output, secrets, unrelated files, and private information are absent.
 
-Commit one logical update. Do not rewrite unrelated history. Do not push when verification fails.
+Commit one logical update without agent co-author tags. Push to `main`:
+
+```bash
+git push origin mateusdcc/orca:main
+git push origin main
+```
