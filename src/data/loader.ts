@@ -17,7 +17,7 @@ export function loadProfileFromMarkdown(): Profile {
 }
 
 export function loadProjectsFromMarkdown(): Project[] {
-  return allProjectMarkdowns.map(parseProjectMarkdown);
+  return allProjectMarkdowns.map(parseProjectMarkdown).filter((p) => !p.hidden);
 }
 
 export function loadChangelogFromMarkdown(): ChangeEntry[] {

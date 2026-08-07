@@ -123,6 +123,11 @@ function parseTechList(techStr: unknown): string[] {
   return techStr.split(',').map((t) => t.trim()).filter(Boolean);
 }
 
+function boolProp(data: Record<string, any>, key: string): boolean {
+  const val = data[key];
+  return val === true || val === 'true';
+}
+
 function buildProjectObject(data: Record<string, any>, body: string): Project {
   return {
     slug: strProp(data, 'slug'),
@@ -136,6 +141,7 @@ function buildProjectObject(data: Record<string, any>, body: string): Project {
     status: strProp(data, 'status', 'active') as Project['status'],
     createdAt: strProp(data, 'createdAt'),
     stars: numProp(data, 'stars'),
+    hidden: boolProp(data, 'hidden'),
   };
 }
 

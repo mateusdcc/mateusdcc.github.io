@@ -21,9 +21,9 @@ test('projects view includes evidence and safe repository links', () => {
   const html = view.lines.join(' ');
   assert.equal(view.lines.length, projects.length);
   assert.match(html, /DAWL/);
-  assert.match(html, /CVT-MAP-Elites/);
+  assert.match(html, /UI Resources MCP/);
   assert.match(html, /rel="noreferrer"/);
-  assert.match(html, /github\.com\/mateusdcc\/cuboidify/);
+  assert.match(html, /github\.com\/mateusdcc\/dawl/);
 });
 
 test('changes view renders dates and commit links', () => {

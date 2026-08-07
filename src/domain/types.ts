@@ -33,6 +33,7 @@ export interface Project {
   readonly status: 'active' | 'maintained' | 'archive';
   readonly createdAt: string;
   readonly stars: number;
+  readonly hidden?: boolean;
 }
 
 export interface ChangeEntry {

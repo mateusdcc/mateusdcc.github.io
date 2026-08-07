@@ -1,11 +1,11 @@
 ---
 slug: home-manager
-title: Home Manager Settings
-summary: NixOS home-manager modular configuration scripts.
-problem: System configuration modules require modular organization for user profiles and package sets.
-technologies: Lua, Nix
+title: Home Manager & Dotfiles
+summary: Personal shell, editor, and NixOS home-manager modular dotfile configurations for Unix environments.
+problem: Maintaining consistent development environments across workstations requires modular dotfile and user package versioning.
+technologies: Lua, Nix, Shell, Vimscript
 repository: https://github.com/mateusdcc/home-manager
-status: maintained
+status: active
 createdAt: 2022-02-20
 stars: 0
 links:
@@ -13,5 +13,5 @@ links:
     url: https://github.com/mateusdcc/home-manager
 ---
 
-- Configures NixOS user space utilities and Neovim Lua plugin setups.
-- Manages declarative user packages and environment configuration modules.
+- Manages declarative user packages, Zsh, Neovim Lua plugins, tmux, and terminal color schemes.
+- Provides modular system configuration scripts for reproducible Unix environments.
