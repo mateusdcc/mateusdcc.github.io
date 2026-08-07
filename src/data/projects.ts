@@ -2,21 +2,21 @@ import type { Project } from '../domain/types.js';
 
 export const projects: readonly Project[] = [
   {
-    slug: 'code-sentinel',
-    title: 'Code Sentinel',
-    summary: 'A deterministic repository quality and architecture analyzer that unifies evidence for humans, CI, review, and coding agents.',
-    problem: 'Repository health is usually split across compilers, linters, test runners, architecture rules, and review tooling.',
+    slug: 'dawl',
+    title: 'DAWL',
+    summary: 'A deterministic agent workflow language and runtime with typed capabilities, guard policies, and replayable execution trees.',
+    problem: 'Agent workflows usually rely on model-driven control flow, unstructured outputs, and untrusted execution boundaries without runtime safety contracts.',
     evidence: [
-      'Normalizes discovery, native checks, structural metrics, change impact, policy results, SARIF, HTML, and TUI output into one evidence model.',
-      'Uses syntax-tree analysis for TypeScript and JavaScript plus deterministic structural profiles for 13 additional languages.',
-      'Enforces stable IDs, repository-relative paths, ordered collections, and timestamp-free semantic output.',
+      'Compiles source code to JSON Schema-backed Agent IR with explicit tool capabilities, lifecycle guard policies, and replay identity.',
+      'Enforces wall-clock execution limits, tool-call budgets, and typed output validation with retry bounds before emitting replayable event logs.',
+      'Exports A2A Agent Cards, normalizes MCP tools, and provides pre-execution graph compilation with live terminal diagrams.',
     ],
-    technologies: ['Rust', 'Tree-sitter', 'Ratatui', 'SARIF'],
-    repository: 'https://github.com/mateusdcc/code-sentinel',
-    links: [{ label: 'source', url: 'https://github.com/mateusdcc/code-sentinel' }],
+    technologies: ['TypeScript', 'Node.js', 'JSON Schema', 'A2A', 'MCP'],
+    repository: 'https://github.com/mateusdcc/dawl',
+    links: [{ label: 'source', url: 'https://github.com/mateusdcc/dawl' }],
     status: 'active',
-    createdAt: '2026-07-29',
-    stars: 1,
+    createdAt: '2026-08-06',
+    stars: 0,
   },
   {
     slug: 'blockflora-lab',

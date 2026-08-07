@@ -8,7 +8,7 @@ test('about view states the engineering focus directly', () => {
   const view = renderView('about');
   const html = view.lines.join(' ');
   assert.match(html, /deterministic tools/i);
-  assert.match(html, /repository analysis/i);
+  assert.match(html, /agent workflow languages/i);
   assert.doesNotMatch(html, /passionate|expert|mastery/i);
   assert.match(html, /data-view="projects"/);
   assert.doesNotMatch(html, /href="#projects"/);
@@ -18,7 +18,7 @@ test('projects view includes evidence and safe repository links', () => {
   const view = renderView('projects');
   const html = view.lines.join(' ');
   assert.equal(view.lines.length, 4);
-  assert.match(html, /Code Sentinel/);
+  assert.match(html, /DAWL/);
   assert.match(html, /CVT-MAP-Elites/);
   assert.match(html, /rel="noreferrer"/);
   assert.match(html, /github\.com\/mateusdcc\/cuboidify/);
@@ -27,8 +27,8 @@ test('projects view includes evidence and safe repository links', () => {
 test('changes view renders dates and commit links', () => {
   const view = renderView('changes');
   const html = view.lines.join(' ');
-  assert.match(html, /2026-07-30/);
-  assert.match(html, /commit\/fd37cda/);
+  assert.match(html, /2026-08-06/);
+  assert.match(html, /commit\/f40fdb2/);
   assert.equal(view.lines.length, 4);
 });
 

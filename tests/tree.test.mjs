@@ -34,18 +34,18 @@ test('renderNvimTree renders sidebar structure', () => {
   assert.match(html, /NVIM-TREE/);
   assert.match(html, /projects\//);
   assert.match(html, /changelod\//);
-  assert.match(html, /code-sentinel\.md/);
+  assert.match(html, /dawl\.md/);
 });
 
 test('project card header displays description, repository link, stars, and age', () => {
-  const view = renderView('project:code-sentinel');
+  const view = renderView('project:dawl');
   const html = view.lines.join(' ');
 
-  assert.match(html, /Code Sentinel/);
-  assert.match(html, /A deterministic repository quality/);
-  assert.match(html, /https:\/\/github\.com\/mateusdcc\/code-sentinel/);
-  assert.match(html, /1 star/);
-  assert.match(html, /2 days old/);
+  assert.match(html, /DAWL/);
+  assert.match(html, /A deterministic agent workflow language/);
+  assert.match(html, /https:\/\/github\.com\/mateusdcc\/dawl/);
+  assert.match(html, /0 stars/);
+  assert.match(html, /today|day old/);
 });
 
 test('formatAge calculates age relative to reference date', () => {
