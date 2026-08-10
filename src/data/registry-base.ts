@@ -1,4 +1,7 @@
 export const aboutMarkdown = `---
+schema: mateusdcc.who-is-me
+version: 1
+id: mateusdcc
 name: MateusDCC
 handle: mateusdcc
 role: Software Engineer

@@ -18,6 +18,9 @@ export interface ProfileContext {
 }
 
 export interface Profile {
+  readonly schema: string;
+  readonly version: number;
+  readonly id: string;
   readonly name: string;
   readonly handle: string;
   readonly role: string;

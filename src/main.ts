@@ -1,4 +1,5 @@
 import { profile } from './data/profile.js';
+import { loadWhoIsMeProfile } from './data/who-is-me.js';
 import { copyText, selectElementText } from './ui/clipboard.js';
 import { renderApp } from './ui/render.js';
 import { hydrateProjectMetadata } from './ui/project-metadata.js';
@@ -41,12 +42,13 @@ function handleKeydown(event: KeyboardEvent): void {
   if (event.key === 'Escape') setBioOpen(false);
 }
 
-function initialize(): void {
+async function initialize(): Promise<void> {
   if (!root) throw new Error('Missing #app root');
-  renderApp(root);
+  const currentProfile = await loadWhoIsMeProfile(profile);
+  renderApp(root, currentProfile);
   void hydrateProjectMetadata();
   root.addEventListener('click', handleClick);
   document.addEventListener('keydown', handleKeydown);
 }
 
-initialize();
+void initialize();

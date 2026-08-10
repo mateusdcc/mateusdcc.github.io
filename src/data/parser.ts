@@ -98,7 +98,9 @@ function strProp(data: Record<string, any>, key: string, fallback = ''): string 
 
 function numProp(data: Record<string, any>, key: string, fallback = 0): number {
   const val = data[key];
-  return typeof val === 'number' ? val : fallback;
+  if (typeof val === 'number') return val;
+  const parsed = Number(val);
+  return Number.isFinite(parsed) ? parsed : fallback;
 }
 
 function projectLinksFromData(data: Record<string, any>): Array<{ label: string; url: string }> {
@@ -156,6 +158,7 @@ export function parseProfileMarkdown(markdown: string): Profile {
   const firstBlock = body.split('\n\n')[0];
   const positioning = firstBlock ? firstBlock.replace(/^#\s*/, '').trim() : '';
   return {
+    schema: strProp(data, 'schema'), version: numProp(data, 'version'), id: strProp(data, 'id'),
     name: strProp(data, 'name'), handle: strProp(data, 'handle'),
     role: strProp(data, 'role'), avatar: strProp(data, 'avatar'),
     summary: strProp(data, 'summary'), bio: strProp(data, 'bio'),
