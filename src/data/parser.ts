@@ -1,14 +1,11 @@
-import type { ChangeEntry, Profile, Project } from '../domain/types.js';
-
+import type { ChangeEntry, Profile, ProfileLink, Project } from '../domain/types.js';
 export interface FrontmatterResult {
   readonly data: Record<string, string | Array<Record<string, string>>>;
   readonly body: string;
 }
-
 function parseYamlValue(val: string): string {
   return val.trim().replace(/^['"]|['"]$/g, '');
 }
-
 function extractFrontmatterBlocks(text: string): { rawYaml: string; body: string } {
   const normalized = text.replace(/\r\n/g, '\n').trim();
   if (!normalized.startsWith('---')) return { rawYaml: '', body: normalized };
@@ -19,7 +16,6 @@ function extractFrontmatterBlocks(text: string): { rawYaml: string; body: string
     body: normalized.slice(endIdx + 4).trim(),
   };
 }
-
 function parseArrayItem(line: string, array: Array<Record<string, string>>): Record<string, string> | null {
   const trimmed = line.trim();
   const colon = trimmed.slice(2).indexOf(':');
@@ -30,7 +26,6 @@ function parseArrayItem(line: string, array: Array<Record<string, string>>): Rec
   array.push(obj);
   return obj;
 }
-
 function parseKeyValue(line: string): { key: string; val: string } | null {
   const cleanLine = line.trim().replace(/^- /, '');
   const colon = cleanLine.indexOf(':');
@@ -46,7 +41,6 @@ interface LoopState {
   currentArray: Array<Record<string, string>> | null;
   currentObj: Record<string, string> | null;
 }
-
 function handleTopLevelLine(line: string, data: Record<string, any>, state: LoopState): void {
   if (state.currentArray && state.currentKey) data[state.currentKey] = state.currentArray;
   state.currentArray = null;
@@ -60,7 +54,6 @@ function handleTopLevelLine(line: string, data: Record<string, any>, state: Loop
     data[kv.key] = state.currentArray;
   }
 }
-
 function processYamlLine(line: string, data: Record<string, any>, state: LoopState): void {
   if (!line.trim()) return;
   if (line.startsWith('  - ') && state.currentArray) {
@@ -72,7 +65,6 @@ function processYamlLine(line: string, data: Record<string, any>, state: LoopSta
     handleTopLevelLine(line, data, state);
   }
 }
-
 export function parseFrontmatter(text: string): FrontmatterResult {
   const { rawYaml, body } = extractFrontmatterBlocks(text);
   if (!rawYaml) return { data: {}, body };
@@ -118,6 +110,15 @@ function projectLinksFromData(data: Record<string, any>): Array<{ label: string;
   }));
 }
 
+function profileLinksFromData(data: Record<string, any>): ProfileLink[] {
+  const rawLinks = Array.isArray(data.links) ? data.links : [];
+  return rawLinks.map((link) => ({
+    id: strProp(link, 'id'),
+    label: strProp(link, 'label'),
+    url: strProp(link, 'url'),
+  }));
+}
+
 function parseTechList(techStr: unknown): string[] {
   if (typeof techStr !== 'string') return [];
   return techStr.split(',').map((t) => t.trim()).filter(Boolean);
@@ -155,12 +156,12 @@ export function parseProfileMarkdown(markdown: string): Profile {
   const firstBlock = body.split('\n\n')[0];
   const positioning = firstBlock ? firstBlock.replace(/^#\s*/, '').trim() : '';
   return {
-    name: strProp(data, 'name'),
-    handle: strProp(data, 'handle'),
-    positioning,
-    focus: extractListItems(body),
-    email: strProp(data, 'email'),
-    github: strProp(data, 'github'),
+    name: strProp(data, 'name'), handle: strProp(data, 'handle'),
+    role: strProp(data, 'role'), avatar: strProp(data, 'avatar'),
+    summary: strProp(data, 'summary'), bio: strProp(data, 'bio'),
+    operatingPrinciple: strProp(data, 'operatingPrinciple'), website: strProp(data, 'website'),
+    links: profileLinksFromData(data), context: { title: strProp(data, 'contextTitle'), description: strProp(data, 'contextDescription') },
+    positioning, focus: extractListItems(body), email: strProp(data, 'email'), github: strProp(data, 'github'),
   };
 }
 

@@ -7,8 +7,14 @@ import { projects } from '../dist-test/data/projects.js';
 
 const banned = /advanced|expert|mastery|passionate|crafting elegant|% skilled/i;
 
-test('profile is direct and contactable', () => {
+test('profile is synchronized with the who-is-me identity', () => {
+  assert.equal(profile.name, 'MateusDCC');
+  assert.equal(profile.role, 'Software Engineer');
   assert.equal(profile.handle, 'mateusdcc');
+  assert.equal(profile.summary, 'MateusDCC is a software engineer creating modern web systems, developer tools, and technical architecture articles.');
+  assert.equal(profile.operatingPrinciple, 'meta-everything as a productive excuse for improductive procastination');
+  assert.equal(profile.links.length, 3);
+  assert.equal(profile.context.title, 'MateusDCC Universe');
   assert.match(profile.email, /^[^@]+@[^@]+$/);
   assert.doesNotMatch(profile.positioning, banned);
 });

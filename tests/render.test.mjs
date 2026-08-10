@@ -32,6 +32,8 @@ test('single page exposes topbar links and gallery sections', () => {
   const root = { innerHTML: '' };
   renderApp(root);
   assert.match(root.innerHTML, /class="top-navigation"/);
+  assert.match(root.innerHTML, /MateusDCC Universe/);
+  assert.match(root.innerHTML, /Software Engineer/);
   assert.match(root.innerHTML, /id="projects"/);
   assert.match(root.innerHTML, /class="project-grid"/);
   assert.match(root.innerHTML, /id="contact"/);

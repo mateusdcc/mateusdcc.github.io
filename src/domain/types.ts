@@ -6,9 +6,28 @@ export type ViewId =
   | `project:${string}`
   | `change:${string}`;
 
+export interface ProfileLink {
+  readonly id: string;
+  readonly label: string;
+  readonly url: string;
+}
+
+export interface ProfileContext {
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface Profile {
   readonly name: string;
   readonly handle: string;
+  readonly role: string;
+  readonly avatar: string;
+  readonly summary: string;
+  readonly bio: string;
+  readonly operatingPrinciple: string;
+  readonly website: string;
+  readonly links: readonly ProfileLink[];
+  readonly context: ProfileContext;
   readonly positioning: string;
   readonly focus: readonly string[];
   readonly email: string;
