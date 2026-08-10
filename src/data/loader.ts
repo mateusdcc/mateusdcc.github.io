@@ -9,7 +9,6 @@ import {
   allProjectMarkdowns,
   changelogMarkdown,
   contactMarkdown,
-  helpMarkdown,
 } from './registry.js';
 
 export function loadProfileFromMarkdown(): Profile {
@@ -26,8 +25,4 @@ export function loadChangelogFromMarkdown(): ChangeEntry[] {
 
 export function loadContactMarkdown(): string {
   return contactMarkdown;
-}
-
-export function loadHelpMarkdown(): string {
-  return helpMarkdown;
 }

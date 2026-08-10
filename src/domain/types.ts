@@ -3,7 +3,6 @@ export type ViewId =
   | 'projects'
   | 'changes'
   | 'contact'
-  | 'help'
   | `project:${string}`
   | `change:${string}`;
 

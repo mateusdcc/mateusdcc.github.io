@@ -1,6 +1,7 @@
 import { profile } from './data/profile.js';
 import { copyText, selectElementText } from './ui/clipboard.js';
 import { renderApp } from './ui/render.js';
+import { hydrateProjectMetadata } from './ui/project-metadata.js';
 
 const root = document.querySelector<HTMLElement>('#app');
 
@@ -43,6 +44,7 @@ function handleKeydown(event: KeyboardEvent): void {
 function initialize(): void {
   if (!root) throw new Error('Missing #app root');
   renderApp(root);
+  void hydrateProjectMetadata();
   root.addEventListener('click', handleClick);
   document.addEventListener('keydown', handleKeydown);
 }

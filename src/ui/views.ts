@@ -1,4 +1,4 @@
-import { formatAge, formatRelativeTime } from '../domain/age.js';
+import { formatRelativeTime } from '../domain/age.js';
 import type { ChangeEntry, Project } from '../domain/types.js';
 import { escapeHtml } from './escape.js';
 
@@ -13,7 +13,8 @@ function projectLinks(project: Project): string {
 export function renderProjectCard(project: Project): string {
   const technologies = project.technologies.map(escapeHtml).join(' / ');
   const stars = `${project.stars} ${project.stars === 1 ? 'star' : 'stars'}`;
-  return `<article class="project-card" id="project-${project.slug}"><header><div class="project-meta"><span>${project.status}</span><span>★ ${stars}</span><span>${formatAge(project.createdAt)}</span></div><h3>${escapeHtml(project.title)}</h3></header><p>${escapeHtml(project.summary)}</p><p class="project-problem"><strong>PROBLEM</strong> ${escapeHtml(project.problem)}</p><footer><code>${technologies}</code><span>${projectLinks(project)}</span></footer></article>`;
+  const slug = escapeHtml(project.slug);
+  return `<article class="project-card" id="project-${slug}" data-project-slug="${slug}"><header><div class="project-meta"><span>${project.status}</span><span data-project-stars>★ ${stars}</span><span data-project-updated>updated unavailable</span></div><h3>${escapeHtml(project.title)}</h3></header><p>${escapeHtml(project.summary)}</p><p class="project-problem"><strong>PROBLEM</strong> ${escapeHtml(project.problem)}</p><footer><code>${technologies}</code><span>${projectLinks(project)}</span></footer></article>`;
 }
 
 export function renderChange(change: ChangeEntry, projectTitle: string): string {

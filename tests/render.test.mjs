@@ -12,6 +12,7 @@ test('project gallery cards retain repository-backed project details', () => {
   assert.match(html, /class="project-card"/);
   assert.match(html, /DAWL/);
   assert.match(html, /github\.com\/mateusdcc\/dawl/);
+  assert.match(html, /data-project-updated/);
   assert.match(html, /rel="noreferrer"/);
 });
 
@@ -34,5 +35,6 @@ test('single page exposes topbar links and gallery sections', () => {
   assert.match(root.innerHTML, /id="projects"/);
   assert.match(root.innerHTML, /class="project-grid"/);
   assert.match(root.innerHTML, /id="contact"/);
+  assert.doesNotMatch(root.innerHTML, /help\.txt|HELP\.TXT|id="help"/);
   assert.doesNotMatch(root.innerHTML, /nvim-tree-panel/);
 });

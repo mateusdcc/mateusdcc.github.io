@@ -18,7 +18,6 @@ function renderNavigation(): string {
     navLink('projects', 'projects/'),
     navLink('changes', 'changelod/'),
     navLink('contact', 'contact.txt'),
-    navLink('help', 'help.txt'),
   ];
   return `<nav class="top-navigation" aria-label="Portfolio sections">${links.join('')}</nav>`;
 }
@@ -43,10 +42,6 @@ function renderContact(): string {
   return `<section class="page-section" id="contact"><header class="section-header"><h2># CONTACT.TXT</h2><span>DIRECT CHANNEL</span></header><div class="contact-block"><p>No form, delivery queue, or silent backend failure.</p><div><a href="mailto:${email}" data-email>${email}</a><button type="button" data-copy-email>copy</button></div><a href="${github}" target="_blank" rel="noreferrer">github.com/mateusdcc</a></div></section>`;
 }
 
-function renderHelp(): string {
-  return `<section class="page-section" id="help"><header class="section-header"><h2># HELP.TXT</h2><span>PAGE INDEX</span></header><div class="help-block"><p>Use the topbar to move between page sections.</p><dl><dt>:whois</dt><dd>open profile buffer</dd><dt>Esc</dt><dd>close profile buffer</dd></dl></div></section>`;
-}
-
 function renderBioModal(): string {
   const email = escapeHtml(profile.email);
   const focus = profile.focus.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
@@ -54,5 +49,5 @@ function renderBioModal(): string {
 }
 
 export function renderApp(root: HTMLElement): void {
-  root.innerHTML = `<section class="portfolio-shell"><header class="editor-title"><a class="brand" href="#about">mateus://portfolio</a>${renderNavigation()}<div class="editor-header-controls"><button type="button" class="bio-toggle-btn" data-toggle-bio aria-expanded="false">:WHOIS</button><span>utf-8</span></div></header><main class="gallery-page">${renderAbout()}${renderProjects()}${renderChanges()}${renderContact()}${renderHelp()}</main>${renderBioModal()}</section>`;
+  root.innerHTML = `<section class="portfolio-shell"><header class="editor-title"><a class="brand" href="#about">mateus://portfolio</a>${renderNavigation()}<div class="editor-header-controls"><button type="button" class="bio-toggle-btn" data-toggle-bio aria-expanded="false">:WHOIS</button><span>utf-8</span></div></header><main class="gallery-page">${renderAbout()}${renderProjects()}${renderChanges()}${renderContact()}</main>${renderBioModal()}</section>`;
 }

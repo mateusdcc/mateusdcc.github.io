@@ -21,7 +21,7 @@ The page resembles a Vim workspace rather than a terminal simulator. It includes
 
 - A tab line for `about.md`, `projects/`, `changes.log`, and `contact.txt`.
 - A line-number gutter and monospaced content buffer.
-- A command line that accepts `:about`, `:projects`, `:changes`, `:contact`, `:help`, and `:q`.
+- A command line that accepts `:about`, `:projects`, `:changes`, `:contact`, and `:q`.
 - Keyboard navigation with `j`, `k`, `g`, `G`, `/`, and number shortcuts when focus is not inside an interactive control.
 - Visible buttons and links for users who do not use keyboard commands.
 - A direct email link and copy-to-clipboard action, with no form backend.

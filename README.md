@@ -20,7 +20,7 @@ g / G      first / last line
 : or /     focus the command line
 ```
 
-Commands include `:about`, `:projects`, `:changes`, `:contact`, `:help`, and `:q`.
+Commands include `:about`, `:projects`, `:changes`, `:contact`, and `:q`.
 
 ## Development
 
