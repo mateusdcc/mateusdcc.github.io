@@ -14,7 +14,7 @@ I build deterministic tools for agent workflows, execution runtimes, and structu
 - geometry processing and interactive technical systems
 
 ## Operating Principle
-Show the mechanism, the constraints, and the evidence. Let the repository make the claim.`;
+love using infinite meta-everything as excuse to procastinate a real project`;
 
 export const contactMarkdown = `---
 email: mateusdc@proton.me
