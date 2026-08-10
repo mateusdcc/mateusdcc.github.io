@@ -24,16 +24,14 @@ github: https://github.com/mateusdcc
 # Direct channel.
 No form, delivery queue, or silent backend failure.`;
 
-export const helpMarkdown = `# Key Map
+export const helpMarkdown = `# Page Index
 
-- j / k: move through lines
-- g / G: first / last line
-- 1 2 3 4: about / projects / changelod / contact
-- :tree / Ctrl+N: toggle nvim-tree sidebar
-- : or /: focus command line
-- Esc: leave command line
-
-Commands: :about, :projects, :changes, :contact, :help, :tree, :q`;
+- \`about.md\`: profile and engineering focus
+- \`projects/\`: project gallery
+- \`changelod/\`: repository-backed changes
+- \`contact.txt\`: direct contact channel
+- \`:whois\`: open the profile buffer
+- \`Esc\`: close the profile buffer`;
 
 export const changelogMarkdown = `- date: 2026-08-06
   project: dawl

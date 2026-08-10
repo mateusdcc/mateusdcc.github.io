@@ -1,10 +1,8 @@
-# Key Map
+# Page Index
 
-- j / k: move through lines
-- g / G: first / last line
-- 1 2 3 4: about / projects / changelod / contact
-- :tree / Ctrl+N: toggle nvim-tree sidebar
-- : or /: focus command line
-- Esc: leave command line
-
-Commands: :about, :projects, :changes, :contact, :help, :tree, :q
+- `about.md`: profile and engineering focus
+- `projects/`: project gallery
+- `changelod/`: repository-backed changes
+- `contact.txt`: direct contact channel
+- `:whois`: open the profile buffer
+- `Esc`: close the profile buffer
