@@ -1,20 +1,18 @@
-body {
-  display: grid; place-items: center; padding: clamp(0.5rem, 2vw, 1.5rem);
-}
+body { padding: 0; }
 
 #app {
-  width: min(1180px, 100%); min-height: min(820px, calc(100vh - 2rem)); position: relative;
+  width: 100%; min-height: 100vh; position: relative;
 }
 
 .editor-shell {
-  display: flex; flex-direction: column; min-height: inherit; max-height: calc(100vh - 2rem);
-  overflow: hidden; border: 2px solid var(--gb-fg); background: var(--gb-bg0); position: relative;
+  display: flex; flex-direction: column; min-height: 100vh;
+  overflow: hidden; background: var(--gb-bg0); position: relative;
 }
 
 .editor-title {
-  display: flex; align-items: center; justify-content: space-between; min-height: 2rem;
-  padding-inline: 0.75rem; flex-shrink: 0; border-bottom: 1px solid var(--gb-bg2);
-  background: var(--gb-fg0); color: var(--gb-bg0); font-size: 11px; font-weight: bold; letter-spacing: 0.5px;
+  display: flex; align-items: center; justify-content: space-between; min-height: 2.5rem;
+  padding-inline: 1rem; flex-shrink: 0; border-bottom: 1px solid var(--gb-bg2);
+  background: var(--gb-bg1); color: var(--gb-fg); font-size: 11px; font-weight: bold; letter-spacing: 0.5px;
 }
 
 .editor-header-controls {
@@ -29,14 +27,14 @@ body {
 .tree-toggle-btn,
 .dock-toggle-btn,
 .bio-toggle-btn {
-  border: 1px solid var(--gb-gray); padding: 0.15rem 0.5rem;
-  background: var(--gb-fg); color: var(--gb-bg0); font-size: 11px; font-weight: bold; cursor: pointer;
+  border: 1px solid var(--gb-bg2); padding: 0.15rem 0.5rem;
+  background: var(--gb-bg0); color: var(--gb-fg); font-size: 11px; font-weight: bold; cursor: pointer;
 }
 
 .tree-toggle-btn:hover,
 .dock-toggle-btn:hover,
 .bio-toggle-btn:hover {
-  background: var(--gb-bg1); color: var(--gb-fg0);
+  background: var(--gb-fg); color: var(--gb-bg0);
 }
 
 .tab-line {
@@ -84,7 +82,7 @@ body {
 }
 
 .line-content {
-  min-width: 0; padding: 1rem clamp(0.75rem, 2.5vw, 2rem);
+  min-width: 0; padding: 1.5rem clamp(1.5rem, 6vw, 5rem);
 }
 
 .status-line {
