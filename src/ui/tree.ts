@@ -8,7 +8,7 @@ function isNodeActive(node: TreeNode, currentView: string): boolean {
 
 function renderFileNode(node: TreeNode, activeView: string): string {
   const active = isNodeActive(node, activeView) ? ' is-active' : '';
-  const icon = node.path.endsWith('.md') ? '󰈙' : node.path.endsWith('.log') ? '📜' : '📄';
+  const icon = node.path.endsWith('.md') ? '📄' : node.path.endsWith('.log') ? '📜' : '📁';
   return `<li class="tree-item file-item${active}"><button type="button" data-view="${node.view}" data-tree-path="${node.path}"><span class="tree-icon" aria-hidden="true">${icon}</span><span class="tree-label">${escapeHtml(node.label)}</span></button></li>`;
 }
 
@@ -38,5 +38,6 @@ export function renderNvimTree(state: AppState): string {
   if (!state.treeVisible) return '';
   const tree = buildFileTree();
   const nodesHtml = tree.map((node) => renderTreeNode(node, state.view, state)).join('');
-  return `<aside class="nvim-tree-panel" aria-label="NvimTree File Explorer"><header class="nvim-tree-header"><span>NVIM-TREE</span><button type="button" class="tree-close-btn" data-toggle-tree aria-label="Close tree">✕</button></header><div class="nvim-tree-body"><div class="tree-root-label">mateusdcc/</div><ul class="tree-root-list">${nodesHtml}</ul></div></aside>`;
+  const dockLabel = state.dockPosition === 'left' ? 'DOCK▶' : '◀DOCK';
+  return `<aside class="nvim-tree-panel" aria-label="NvimTree File Explorer"><header class="nvim-tree-header"><span>NVIM-TREE</span><div class="tree-header-controls"><button type="button" class="tree-dock-btn" data-toggle-dock aria-label="Toggle tree dock position">${dockLabel}</button><button type="button" class="tree-close-btn" data-toggle-tree aria-label="Close tree">✕</button></div></header><div class="nvim-tree-body"><div class="tree-root-label">mateusdcc/</div><ul class="tree-root-list">${nodesHtml}</ul></div></aside>`;
 }

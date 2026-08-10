@@ -8,6 +8,8 @@ export interface AppState {
   readonly projectsOpen: boolean;
   readonly changelodOpen: boolean;
   readonly treeVisible: boolean;
+  readonly bioOpen: boolean;
+  readonly dockPosition: 'left' | 'right';
 }
 
 export type NavigationAction =
@@ -17,7 +19,9 @@ export type NavigationAction =
   | { readonly type: 'last' }
   | { readonly type: 'status'; readonly message: string }
   | { readonly type: 'toggleFolder'; readonly folder: 'projects' | 'changelod' }
-  | { readonly type: 'toggleTree' };
+  | { readonly type: 'toggleTree' }
+  | { readonly type: 'toggleDock' }
+  | { readonly type: 'toggleBio' };
 
 export function createState(
   view: ViewId = 'about',
@@ -25,6 +29,8 @@ export function createState(
   projectsOpen = true,
   changelodOpen = true,
   treeVisible = true,
+  bioOpen = false,
+  dockPosition: 'left' | 'right' = 'left',
 ): AppState {
   return {
     view,
@@ -34,6 +40,8 @@ export function createState(
     projectsOpen,
     changelodOpen,
     treeVisible,
+    bioOpen,
+    dockPosition,
   };
 }
 
@@ -44,7 +52,15 @@ function moveRow(state: AppState, delta: number): AppState {
 }
 
 function switchView(state: AppState, action: Extract<NavigationAction, { type: 'switch' }>): AppState {
-  return createState(action.view, action.rowCount, state.projectsOpen, state.changelodOpen, state.treeVisible);
+  return createState(
+    action.view,
+    action.rowCount,
+    state.projectsOpen,
+    state.changelodOpen,
+    state.treeVisible,
+    state.bioOpen,
+    state.dockPosition,
+  );
 }
 
 function toggleFolder(state: AppState, folder: 'projects' | 'changelod'): AppState {
@@ -52,14 +68,24 @@ function toggleFolder(state: AppState, folder: 'projects' | 'changelod'): AppSta
   return { ...state, changelodOpen: !state.changelodOpen };
 }
 
+function toggleDock(state: AppState): AppState {
+  const nextDock = state.dockPosition === 'left' ? 'right' : 'left';
+  return { ...state, dockPosition: nextDock };
+}
+
+function reduceToggle(state: AppState, action: NavigationAction): AppState {
+  if (action.type === 'toggleFolder') return toggleFolder(state, action.folder);
+  if (action.type === 'toggleTree') return { ...state, treeVisible: !state.treeVisible };
+  if (action.type === 'toggleDock') return toggleDock(state);
+  if (action.type === 'toggleBio') return { ...state, bioOpen: !state.bioOpen };
+  return state;
+}
+
 export function reduceNavigation(state: AppState, action: NavigationAction): AppState {
-  switch (action.type) {
-    case 'switch': return switchView(state, action);
-    case 'move': return moveRow(state, action.delta);
-    case 'first': return { ...state, selectedRow: 0, status: '' };
-    case 'last': return { ...state, selectedRow: state.rowCount - 1, status: '' };
-    case 'status': return { ...state, status: action.message };
-    case 'toggleFolder': return toggleFolder(state, action.folder);
-    case 'toggleTree': return { ...state, treeVisible: !state.treeVisible };
-  }
+  if (action.type === 'switch') return switchView(state, action);
+  if (action.type === 'move') return moveRow(state, action.delta);
+  if (action.type === 'first') return { ...state, selectedRow: 0, status: '' };
+  if (action.type === 'last') return { ...state, selectedRow: state.rowCount - 1, status: '' };
+  if (action.type === 'status') return { ...state, status: action.message };
+  return reduceToggle(state, action);
 }

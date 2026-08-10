@@ -1,175 +1,130 @@
 body {
-  display: grid;
-  place-items: center;
-  padding: clamp(0.75rem, 2.5vw, 2rem);
+  display: grid; place-items: center; padding: clamp(0.5rem, 2vw, 1.5rem);
 }
 
 #app {
-  width: min(1180px, 100%);
-  min-height: min(820px, calc(100vh - 2rem));
+  width: min(1180px, 100%); min-height: min(820px, calc(100vh - 2rem)); position: relative;
 }
 
 .editor-shell {
-  display: flex;
-  flex-direction: column;
-  min-height: inherit;
-  max-height: calc(100vh - 2rem);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  position: relative;
-}
-
-.editor-title,
-.status-line,
-.command-line {
-  display: flex;
-  align-items: center;
-  min-height: 2rem;
-  padding-inline: 0.75rem;
-  flex-shrink: 0;
+  display: flex; flex-direction: column; min-height: inherit; max-height: calc(100vh - 2rem);
+  overflow: hidden; border: 2px solid var(--gb-fg); background: var(--gb-bg0); position: relative;
 }
 
 .editor-title {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: var(--background);
-  color: var(--muted);
-  font-size: 0.78rem;
+  display: flex; align-items: center; justify-content: space-between; min-height: 2rem;
+  padding-inline: 0.75rem; flex-shrink: 0; border-bottom: 1px solid var(--gb-bg2);
+  background: var(--gb-fg0); color: var(--gb-bg0); font-size: 11px; font-weight: bold; letter-spacing: 0.5px;
 }
 
 .editor-header-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
+  display: flex; align-items: center; gap: 0.5rem;
 }
 
-.tree-toggle-btn {
-  border: 1px solid var(--border);
-  padding: 0.1rem 0.4rem;
-  background: var(--surface-raised);
-  color: var(--yellow);
-  font-size: 0.72rem;
-  cursor: pointer;
-  border-radius: 2px;
+.mode-badge {
+  background: var(--gb-green); color: var(--gb-bg0); padding: 2px 6px;
+  font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
 }
 
-.tree-toggle-btn:hover {
-  border-color: var(--yellow);
-  background: var(--selection);
+.tree-toggle-btn,
+.dock-toggle-btn,
+.bio-toggle-btn {
+  border: 1px solid var(--gb-gray); padding: 0.15rem 0.5rem;
+  background: var(--gb-fg); color: var(--gb-bg0); font-size: 11px; font-weight: bold; cursor: pointer;
+}
+
+.tree-toggle-btn:hover,
+.dock-toggle-btn:hover,
+.bio-toggle-btn:hover {
+  background: var(--gb-bg1); color: var(--gb-fg0);
 }
 
 .tab-line {
-  display: flex;
-  flex-shrink: 0;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-raised);
+  display: flex; flex-shrink: 0; overflow-x: auto;
+  border-bottom: 1px solid var(--gb-bg2); background: var(--gb-bg1);
 }
 
 .tab-line button {
-  flex: 0 0 auto;
-  border: 0;
-  border-right: 1px solid var(--border);
-  padding: 0.62rem 1rem;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
+  flex: 0 0 auto; border: 0; border-right: 1px solid var(--gb-bg2);
+  padding: 0.5rem 0.85rem; background: transparent; color: var(--gb-gray);
+  font-size: 11px; font-weight: bold; cursor: pointer; text-transform: lowercase;
 }
 
 .tab-line button:hover {
-  background: var(--selection);
-  color: var(--text);
+  background: var(--gb-bg0); color: var(--gb-fg0);
 }
 
 .tab-line button[aria-current='page'] {
-  background: var(--surface);
-  color: var(--green);
+  background: var(--gb-bg0); color: var(--gb-fg0); border-bottom: 2px solid var(--gb-orange);
 }
 
 .editor-workspace {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
+  display: flex; min-height: 0; flex: 1; overflow: hidden; background: var(--gb-bg0);
+}
+
+.editor-workspace.dock-right {
+  flex-direction: row-reverse;
 }
 
 .buffer {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  overflow: auto;
-  scroll-behavior: smooth;
+  flex: 1; min-width: 0; min-height: 0; overflow: auto; scroll-behavior: smooth; background: var(--gb-bg0);
 }
 
 .buffer-line {
-  display: grid;
-  grid-template-columns: var(--gutter) minmax(0, 1fr);
-  border-bottom: 1px solid transparent;
+  display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); border-bottom: 1px solid transparent;
 }
 
 .buffer-line.is-selected {
-  border-bottom-color: var(--border);
-  background: var(--selection);
+  border-bottom-color: var(--gb-bg2); background: var(--gb-bg1);
 }
 
 .line-number {
-  padding: 1.5rem 0.8rem 1.5rem 0;
-  border-right: 1px solid var(--border);
-  color: var(--muted);
-  text-align: right;
-  user-select: none;
+  padding: 1rem 0.6rem 1rem 0; border-right: 1px solid var(--gb-bg2);
+  color: var(--gb-gray); font-size: 11px; text-align: right; user-select: none;
 }
 
 .line-content {
-  min-width: 0;
-  padding: 1.5rem clamp(1rem, 3vw, 2.5rem);
+  min-width: 0; padding: 1rem clamp(0.75rem, 2.5vw, 2rem);
 }
 
 .status-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 1rem;
-  border-top: 1px solid var(--border-strong);
-  background: var(--green);
-  color: var(--background);
-  font-size: 0.78rem;
-  position: sticky;
-  bottom: 2rem;
-  z-index: 99;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem;
+  padding: 0.35rem 0.75rem; border-top: 1px solid var(--gb-bg2); background: var(--gb-fg0);
+  color: var(--gb-bg0); font-size: 11px; font-weight: bold; position: sticky; bottom: 1.8rem; z-index: 40;
+}
+
+.status-mode {
+  display: flex; align-items: center; gap: 0.5rem;
 }
 
 .status-line strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
 .command-line {
-  gap: 0.4rem;
-  border-top: 1px solid var(--border);
-  background: var(--background);
-  position: sticky;
-  bottom: 0;
-  z-index: 100;
+  display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem;
+  border-top: 1px solid var(--gb-gray); background: var(--gb-fg0); color: var(--gb-bg0);
+  position: sticky; bottom: 0; z-index: 45;
 }
 
 .command-line label {
-  color: var(--yellow);
+  color: var(--gb-green); font-weight: bold;
 }
 
 .command-line input {
-  min-width: 0;
-  flex: 1;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  outline: 0;
+  min-width: 0; flex: 1; border: 1px solid var(--gb-gray); background: var(--gb-fg);
+  color: var(--gb-bg0); padding: 0.2rem 0.4rem; font-size: 11px; outline: 0;
+}
+
+.command-line input:focus {
+  border-color: var(--gb-yellow);
 }
 
 .command-line button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
+  border: 1px solid var(--gb-gray); background: var(--gb-fg); color: var(--gb-bg0);
+  padding: 0.2rem 0.5rem; font-size: 11px; font-weight: bold; cursor: pointer;
+}
+
+.command-line button:hover {
+  background: var(--gb-bg1); color: var(--gb-fg0);
 }

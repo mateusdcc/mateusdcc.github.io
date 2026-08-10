@@ -27,7 +27,7 @@ export function renderProjectCard(project: Project): string {
   const age = formatAge(project.createdAt);
   const starsLabel = `${project.stars} ${project.stars === 1 ? 'star' : 'stars'}`;
 
-  return `<article class="project-card" id="${project.slug}"><header class="project-header"><div class="project-meta-bar"><span class="status-badge status-${project.status}">${project.status}</span><span class="meta-stars" title="${starsLabel}">★ ${starsLabel}</span><span class="meta-age" title="Created on ${project.createdAt}">⏳ ${age}</span></div><h2>${escapeHtml(project.title)}</h2><p class="project-summary">${escapeHtml(project.summary)}</p><div class="project-links">${projectLinks(project)}</div></header><div class="project-body"><p class="problem"><strong>problem:</strong> ${escapeHtml(project.problem)}</p><ul>${evidence}</ul></div><footer><code>${technologies}</code><span>${projectLinks(project)}</span></footer></article>`;
+  return `<article class="project-card panel-block" id="${project.slug}"><header class="project-header"><div class="project-meta-bar"><span class="status-badge status-${project.status}">${project.status}</span><span class="meta-stars" title="${starsLabel}">★ ${starsLabel}</span><span class="meta-age" title="Created on ${project.createdAt}">⏳ ${age}</span></div><h2 class="panel-title">${escapeHtml(project.title)}</h2><p class="project-summary">${escapeHtml(project.summary)}</p><div class="project-links">${projectLinks(project)}</div></header><div class="project-body panel-card"><p class="problem"><strong>problem:</strong> ${escapeHtml(project.problem)}</p><ul>${evidence}</ul></div><footer><code>${technologies}</code><span>${projectLinks(project)}</span></footer></article>`;
 }
 
 function renderSingleProjectView(slug: string): RenderedView {
@@ -54,7 +54,7 @@ function projectName(slug: string): string {
 
 function renderChange(change: ChangeEntry): string {
   const label = `${change.date}  ${change.kind.padEnd(11)} ${projectName(change.project)}`;
-  return `<article class="change-entry"><header><code>${escapeHtml(label)}</code></header><p>${escapeHtml(change.summary)}</p>${externalLink('commit', change.url)}</article>`;
+  return `<article class="change-entry panel-card"><header><code>${escapeHtml(label)}</code></header><p>${escapeHtml(change.summary)}</p>${externalLink('commit', change.url)}</article>`;
 }
 
 function renderSingleChangeView(indexStr: string): RenderedView {
@@ -66,7 +66,7 @@ function renderSingleChangeView(indexStr: string): RenderedView {
     title: `Change: ${change.project} (${change.date})`,
     fileName: `changelod/${change.date}-${change.project}.log`,
     lines: [
-      `<article class="change-entry single-change"><header><div class="change-meta-bar"><span class="kind-badge kind-${change.kind}">${change.kind}</span><span class="meta-age">⏳ ${age} (${change.date})</span></div><h2>${escapeHtml(change.project)} — ${change.kind}</h2></header><p class="change-summary">${escapeHtml(change.summary)}</p><div class="change-links">${externalLink('commit', change.url)}</div></article>`,
+      `<article class="change-entry single-change panel-block"><header><div class="change-meta-bar"><span class="kind-badge kind-${change.kind}">${change.kind}</span><span class="meta-age">⏳ ${age} (${change.date})</span></div><h2 class="panel-title">${escapeHtml(change.project)} - ${change.kind}</h2></header><p class="change-summary">${escapeHtml(change.summary)}</p><div class="change-links">${externalLink('commit', change.url)}</div></article>`,
     ],
   };
 }
@@ -86,9 +86,9 @@ function renderAbout(): RenderedView {
     fileName: 'about.md',
     lines: [
       `<section class="intro"><p class="eyebrow">@${profile.handle}</p><h1>${profile.positioning}</h1></section>`,
-      `<section><h2>working set</h2><ul class="plain-list">${focus}</ul></section>`,
-      '<section><h2>operating principle</h2><p>Show the mechanism, the constraints, and the evidence. Let the repository make the claim.</p></section>',
-      '<section><h2>current output</h2><p><button class="inline-link" type="button" data-view="projects">Browse the projects buffer</button> or inspect the chronological changes log.</p></section>',
+      `<section class="panel-block"><h2 class="panel-title">working set</h2><ul class="plain-list">${focus}</ul></section>`,
+      '<section class="panel-block"><h2 class="panel-title">operating principle</h2><p>Show the mechanism, the constraints, and the evidence. Let the repository make the claim.</p></section>',
+      '<section class="panel-block"><h2 class="panel-title">current output</h2><p><button class="inline-link" type="button" data-view="projects">Browse the projects buffer</button> or inspect the chronological changes log.</p></section>',
     ],
   };
 }
@@ -99,8 +99,8 @@ function renderContact(): RenderedView {
     title: 'Contact',
     fileName: 'contact.txt',
     lines: [
-      '<section><h1>Direct channel.</h1><p>No form, delivery queue, or silent backend failure.</p></section>',
-      `<section class="contact-row"><a href="mailto:${email}" data-email>${email}</a><button type="button" data-copy-email>copy</button></section>`,
+      '<section class="panel-block"><h2 class="panel-title">Direct channel</h2><p>No form, delivery queue, or silent backend failure.</p></section>',
+      `<section class="contact-row panel-card"><a href="mailto:${email}" data-email>${email}</a><button type="button" data-copy-email>copy</button></section>`,
       `<section><p>${externalLink('github.com/mateusdcc', profile.github)}</p></section>`,
     ],
   };
@@ -111,11 +111,11 @@ function renderHelp(): RenderedView {
     title: 'Key map',
     fileName: 'help.txt',
     lines: [
-      '<dl class="key-map"><dt>j / k</dt><dd>move through lines</dd><dt>g / G</dt><dd>first / last line</dd></dl>',
-      '<dl class="key-map"><dt>1 2 3 4</dt><dd>about / projects / changelod / contact</dd></dl>',
-      '<dl class="key-map"><dt>:tree / Ctrl+N</dt><dd>toggle nvim-tree sidebar</dd></dl>',
-      '<dl class="key-map"><dt>: or /</dt><dd>focus command line</dd><dt>Esc</dt><dd>leave command line</dd></dl>',
-      '<p>Commands: :about, :projects, :changes, :contact, :help, :tree, :q</p>',
+      '<dl class="key-map panel-card"><dt>j / k</dt><dd>move through lines</dd><dt>g / G</dt><dd>first / last line</dd></dl>',
+      '<dl class="key-map panel-card"><dt>1 2 3 4</dt><dd>about / projects / changelod / contact</dd></dl>',
+      '<dl class="key-map panel-card"><dt>:tree / Ctrl+N</dt><dd>toggle nvim-tree sidebar</dd></dl>',
+      '<dl class="key-map panel-card"><dt>:dock / :whois</dt><dd>toggle sidebar dock / bio modal</dd></dl>',
+      '<p>Commands: :about, :projects, :changes, :contact, :help, :tree, :dock, :whois, :q</p>',
     ],
   };
 }

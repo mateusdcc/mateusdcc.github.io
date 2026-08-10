@@ -1,46 +1,65 @@
 :root {
-  color-scheme: dark;
-  --background: #0d100d;
-  --surface: #141814;
-  --surface-raised: #1a201a;
-  --border: #384038;
-  --border-strong: #596459;
-  --text: #d7ddd2;
-  --muted: #8f9a8b;
-  --green: #a7c080;
-  --cyan: #83c092;
-  --yellow: #dbbc7f;
-  --orange: #e69875;
-  --selection: #263126;
-  --danger: #e67e80;
-  --gutter: 3.5rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --gb-bg: #fbf1c7;
+  --gb-bg0: #fbf1c7;
+  --gb-bg1: #f2e5bc;
+  --gb-bg2: #d5c4a1;
+  --gb-fg: #3c3836;
+  --gb-fg0: #282828;
+  --gb-gray: #928374;
+  --gb-blue: #076678;
+  --gb-green: #427b58;
+  --gb-orange: #af3a03;
+  --gb-red: #9d0006;
+  --gb-yellow: #b57614;
+  --gb-purple: #8f3f71;
+
+  --background: var(--gb-bg0);
+  --surface: var(--gb-bg0);
+  --surface-raised: var(--gb-bg1);
+  --border: var(--gb-bg2);
+  --border-strong: var(--gb-fg);
+  --text: var(--gb-fg);
+  --muted: var(--gb-gray);
+  --green: var(--gb-green);
+  --cyan: var(--gb-blue);
+  --yellow: var(--gb-yellow);
+  --orange: var(--gb-orange);
+  --selection: var(--gb-bg1);
+  --danger: var(--gb-red);
+  --gutter: 3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  border-radius: 0 !important;
 }
 
 html {
   min-width: 320px;
-  background: var(--background);
-  scrollbar-color: var(--border-strong) var(--background);
+  background: var(--gb-bg);
+  color: var(--gb-fg);
+  scrollbar-color: var(--gb-gray) var(--gb-bg1);
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.65;
+  background: var(--gb-bg);
+  color: var(--gb-fg);
+  font-size: 12px;
+  line-height: 1.45;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 button,
 input {
   font: inherit;
+  border-radius: 0;
 }
 
 button,
@@ -49,13 +68,13 @@ a {
 }
 
 a {
-  color: var(--cyan);
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
+  color: var(--gb-blue);
+  font-weight: bold;
+  text-decoration: none;
 }
 
 a:hover {
-  color: var(--green);
+  text-decoration: underline;
 }
 
 button {
@@ -64,6 +83,7 @@ button {
 
 h1,
 h2,
+h3,
 p,
 ul,
 dl {
@@ -71,49 +91,57 @@ dl {
 }
 
 h1 {
-  max-width: 26ch;
-  margin-bottom: 1.25rem;
-  color: var(--text);
-  font-size: clamp(1.65rem, 4vw, 3.2rem);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
+  margin-bottom: 0.8rem;
+  color: var(--gb-fg0);
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px dashed var(--gb-bg2);
+  padding-bottom: 4px;
 }
 
 h2 {
-  margin-bottom: 0.7rem;
-  color: var(--green);
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  color: var(--gb-gray);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
+  border-bottom: 1px dashed var(--gb-bg2);
+  padding-bottom: 4px;
 }
 
 code {
-  color: var(--yellow);
+  color: var(--gb-orange);
   font-family: inherit;
+  background: var(--gb-bg1);
+  padding: 1px 4px;
+  border: 1px solid var(--gb-bg2);
+  font-size: 11px;
 }
 
 ::selection {
-  background: var(--green);
-  color: var(--background);
+  background: var(--gb-bg2);
+  color: var(--gb-fg0);
 }
 
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--gb-bg1);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 3px solid var(--background);
-  background: var(--border-strong);
+  border: 1px solid var(--gb-bg2);
+  background: var(--gb-gray);
 }
 
 :focus-visible {
-  outline: 2px solid var(--yellow);
-  outline-offset: 2px;
+  outline: 2px solid var(--gb-orange);
+  outline-offset: 1px;
 }

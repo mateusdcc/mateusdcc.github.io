@@ -1,3 +1,4 @@
+import { profile } from '../data/profile.js';
 import type { AppState } from '../domain/navigation.js';
 import type { ViewId } from '../domain/types.js';
 import { escapeHtml } from './escape.js';
@@ -39,11 +40,17 @@ function renderStatus(state: AppState): string {
   const view = renderView(state.view);
   const position = `${state.selectedRow + 1}/${state.rowCount}`;
   const message = state.status || 'NORMAL';
-  return `<div class="status-line"><strong>${escapeHtml(message)}</strong><span>${view.fileName}</span><span>${position}</span></div>`;
+  return `<div class="status-line"><div class="status-mode"><span class="mode-badge">NORMAL</span><strong>${escapeHtml(message)}</strong></div><span>${view.fileName}</span><span>${position}</span></div>`;
 }
 
 function renderCommand(): string {
   return '<form class="command-line" data-command-form><label for="command-input">:</label><input id="command-input" name="command" autocomplete="off" spellcheck="false" aria-label="Vim command"><button type="submit">run</button></form>';
+}
+
+function renderBioModal(): string {
+  const email = escapeHtml(profile.email);
+  const focusHtml = profile.focus.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  return `<div class="bio-modal-overlay" data-close-bio-overlay><div class="bio-modal-window" role="dialog" aria-modal="true" aria-labelledby="bio-title"><header class="bio-modal-header"><span id="bio-title">:whois profile buffer</span><button type="button" class="bio-modal-close" data-toggle-bio aria-label="Close bio modal">[X] Close</button></header><div class="bio-modal-body"><div class="profile-identity-area"><div class="profile-avatar">MC</div><div class="profile-details"><div class="profile-name">${escapeHtml(profile.name)}</div><div class="profile-role">Systems Engineer @mateusdcc</div><div class="profile-description">${escapeHtml(profile.positioning)}</div></div></div><div class="panel-block"><div class="panel-title">FOCUS AREAS</div><ul class="plain-list">${focusHtml}</ul></div><div class="panel-block"><div class="panel-title">DIRECT CONTACT</div><div class="contact-row"><a href="mailto:${email}">${email}</a> · <a href="${escapeHtml(profile.github)}" target="_blank" rel="noreferrer">github.com/mateusdcc</a></div></div></div><footer class="bio-modal-footer"><span>Press Esc or [X] Close to dismiss</span><span>:q</span></footer></div></div>`;
 }
 
 export function renderApp(root: HTMLElement, state: AppState): void {
@@ -51,6 +58,9 @@ export function renderApp(root: HTMLElement, state: AppState): void {
   const treeHtml = renderNvimTree(state);
   const toggleLabel = state.treeVisible ? '◀ tree' : '▶ tree';
   const treeToggleBtn = `<button type="button" class="tree-toggle-btn" data-toggle-tree aria-label="Toggle NvimTree">${toggleLabel}</button>`;
+  const bioToggleBtn = `<button type="button" class="bio-toggle-btn" data-toggle-bio aria-label="Toggle bio modal">:WHOIS</button>`;
+  const bioModalHtml = state.bioOpen ? renderBioModal() : '';
+  const dockClass = state.dockPosition === 'right' ? ' dock-right' : '';
 
-  root.innerHTML = `<section class="editor-shell"><header class="editor-title"><span>mateus://portfolio</span><div class="editor-header-controls">${treeToggleBtn}<span>utf-8</span></div></header><nav class="tab-line" aria-label="Portfolio buffers">${tabHtml}</nav><div class="editor-workspace">${treeHtml}${renderBuffer(state)}</div>${renderStatus(state)}${renderCommand()}</section>`;
+  root.innerHTML = `<section class="editor-shell"><header class="editor-title"><span>mateus://portfolio</span><div class="editor-header-controls">${bioToggleBtn}${treeToggleBtn}<span>utf-8</span></div></header><nav class="tab-line" aria-label="Portfolio buffers">${tabHtml}</nav><div class="editor-workspace${dockClass}">${treeHtml}${renderBuffer(state)}</div>${renderStatus(state)}${renderCommand()}${bioModalHtml}</section>`;
 }

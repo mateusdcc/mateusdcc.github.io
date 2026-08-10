@@ -31,7 +31,6 @@ function switchView(view: ViewId): void {
 
 function applyCommand(action: CommandAction): void {
   if (action.type === 'switch') return switchView(action.view);
-  if (action.type === 'toggleTree') return apply({ type: 'toggleTree' });
   apply(action);
 }
 
@@ -60,15 +59,26 @@ function handleFolderClick(target: HTMLElement | null): boolean {
   return true;
 }
 
-function handleTreeToggleClick(target: HTMLElement | null): boolean {
-  if (!target || !target.closest('[data-toggle-tree]')) return false;
-  apply({ type: 'toggleTree' });
-  return true;
+function handleControlsClick(target: HTMLElement | null): boolean {
+  if (!target) return false;
+  if (target.closest('[data-toggle-tree]')) {
+    apply({ type: 'toggleTree' });
+    return true;
+  }
+  if (target.closest('[data-toggle-dock]')) {
+    apply({ type: 'toggleDock' });
+    return true;
+  }
+  if (target.closest('[data-toggle-bio]') || target.classList.contains('bio-modal-overlay')) {
+    apply({ type: 'toggleBio' });
+    return true;
+  }
+  return false;
 }
 
 function handleClick(event: MouseEvent): void {
   const target = clickTarget(event);
-  if (handleFolderClick(target) || handleTreeToggleClick(target)) return;
+  if (handleFolderClick(target) || handleControlsClick(target)) return;
   const tab = target ? target.closest<HTMLElement>('[data-view]') : null;
   const copy = target ? target.closest<HTMLElement>('[data-copy-email]') : null;
   if (tab && tab.dataset.view) switchView(tab.dataset.view as ViewId);
@@ -90,7 +100,10 @@ function handleIntent(key: string): boolean {
   if (intent.type === 'switch') switchView(intent.view);
   if (intent.type === 'toggleTree') apply({ type: 'toggleTree' });
   if (intent.type === 'navigate') apply(intent.action);
-  if (intent.type === 'escape') (document.activeElement as HTMLElement | null)?.blur();
+  if (intent.type === 'escape') {
+    if (state.bioOpen) apply({ type: 'toggleBio' });
+    else (document.activeElement as HTMLElement | null)?.blur();
+  }
   return true;
 }
 

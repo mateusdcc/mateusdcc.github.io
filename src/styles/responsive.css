@@ -1,6 +1,6 @@
 @media (max-width: 760px) {
   :root {
-    --gutter: 2.75rem;
+    --gutter: 2.5rem;
   }
 
   body {
@@ -18,23 +18,36 @@
   }
 
   .editor-workspace {
-    flex-direction: column;
+    position: relative;
   }
 
   .nvim-tree-panel {
-    width: 100%;
-    max-height: 220px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: 260px;
+    height: 100%;
+    box-shadow: 4px 0 0 rgba(60, 56, 54, 0.3);
+    border-right: 2px solid var(--gb-fg);
+  }
+
+  .editor-workspace.dock-right .nvim-tree-panel {
+    left: auto;
+    right: 0;
     border-right: 0;
-    border-bottom: 1px solid var(--border-strong);
+    border-left: 2px solid var(--gb-fg);
+    box-shadow: -4px 0 0 rgba(60, 56, 54, 0.3);
   }
 
   .line-content {
-    padding: 1.15rem 0.9rem;
+    padding: 0.85rem 0.65rem;
   }
 
   .line-number {
-    padding-block: 1.15rem;
-    padding-right: 0.55rem;
+    padding-block: 0.85rem;
+    padding-right: 0.4rem;
   }
 
   .project-card > header,
@@ -51,11 +64,16 @@
   .status-line span:first-of-type {
     display: none;
   }
+
+  .profile-identity-area {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 460px) {
   body {
-    font-size: 14px;
+    font-size: 11px;
   }
 
   .editor-title span:last-child,
@@ -64,7 +82,7 @@
   }
 
   .tab-line button {
-    padding-inline: 0.75rem;
+    padding-inline: 0.5rem;
   }
 
   .key-map {
@@ -73,7 +91,7 @@
   }
 
   .key-map dd {
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.5rem;
   }
 }
 
@@ -90,8 +108,7 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --border: #7d8b7d;
-    --border-strong: #b2c0b2;
-    --muted: #bac4b6;
+    --gb-bg2: #bdae93;
+    --gb-gray: #665c54;
   }
 }
